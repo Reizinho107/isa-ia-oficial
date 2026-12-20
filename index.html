@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isa IA</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #171323;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+header {
+  text-align: center;
+  padding: 25px;
+  background: #251b38;
+  border-bottom: 1px solid #7045a5;
+}
+h1 {
+  color: #c69aff;
+  margin: 0;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+#mensagem {
+  color: #d8c8ec;
+  margin-bottom: 25px;
+}
+.area {
+  display: flex;
+  width: 100%;
+  max-width: 550px;
+  gap: 8px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #8054aa;
+  background: #292238;
+  color: white;
+  font-size: 16px;
+}
+button {
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #9b65d5;
+  color: white;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #9b8da9;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Isa IA 💜</h1>
+  <p>Sua companhia começa aqui.</p>
+</header>
+
+<main>
+  <h2>Oi! Eu sou a Isa.</h2>
+  <p id="mensagem">Nossa primeira página está no ar!</p>
+
+  <div class="area">
+    <input id="texto" placeholder="Escreva uma mensagem...">
+    <button onclick="enviar()">Enviar</button>
+  </div>
+</main>
+
+<footer>Projeto pessoal da Isa IA</footer>
+
+<script>
+function enviar() {
+  const campo = document.getElementById("texto");
+  const mensagem = document.getElementById("mensagem");
+
+  if (campo.value.trim() !== "") {
+    mensagem.textContent = "Você escreveu: " + campo.value;
+    campo.value = "";
+  }
+}
+</script>
+</body>
+</html>
