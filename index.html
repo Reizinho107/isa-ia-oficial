@@ -4,559 +4,544 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10091d">
+<meta name="theme-color" content="#10091c">
 <title>Isa IA 💜</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+:root {
+  --bg:#10091c;
+  --panel:#1b1029;
+  --panel2:#241334;
+  --purple:#a855f7;
+  --pink:#f04bbd;
+  --text:#fff;
+  --muted:#b9a8c9;
+  --border:rgba(205,145,255,.2);
 }
 
+* {box-sizing:border-box}
+
 body {
-  min-height: 100vh;
+  margin:0;
   background:
-    radial-gradient(ellipse at 15% 15%, #51207855, transparent 40%),
-    #0d0817;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  padding: 18px;
+    radial-gradient(circle at 15% 10%,#3b1757 0,transparent 35%),
+    radial-gradient(circle at 90% 90%,#32113d 0,transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  height:100dvh;
+  overflow:hidden;
 }
 
 .app {
-  max-width: 1250px;
-  height: calc(100vh - 36px);
-  min-height: 600px;
-  margin: auto;
-  display: flex;
-  overflow: hidden;
-  border: 1px solid #63358a;
-  border-radius: 22px;
-  background: #171020;
-  box-shadow: 0 0 45px #a33bff22;
+  display:grid;
+  grid-template-columns:minmax(260px,36%) 1fr;
+  height:100dvh;
+  padding:14px;
+  gap:14px;
 }
 
-/* MENU LATERAL */
-
-.sidebar {
-  width: 285px;
-  flex-shrink: 0;
-  background: linear-gradient(180deg, #21132f, #130d20);
-  border-right: 1px solid #54336c;
-  padding: 25px 20px;
-  display: flex;
-  flex-direction: column;
+.isa-panel {
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:24px;
+  background:linear-gradient(160deg,#28133d,#120b20);
+  box-shadow:0 0 30px rgba(168,85,247,.14);
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  color: #e2b9ff;
-  margin-bottom: 28px;
+.isa-photo {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.91;
 }
 
-.logo span {
-  color: white;
+.photo-shade {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(15,7,25,.05) 35%,
+    rgba(15,7,25,.35) 60%,
+    rgba(15,7,25,.97) 100%
+  );
 }
 
-.profile {
-  text-align: center;
-  padding: 18px 10px 24px;
-  border-bottom: 1px solid #493057;
+.isa-info {
+  position:absolute;
+  bottom:25px;
+  left:22px;
+  right:22px;
+  z-index:2;
 }
 
-.profile-photo {
-  width: 150px;
-  height: 150px;
-  margin: auto;
-  border-radius: 50%;
-  padding: 4px;
-  background: linear-gradient(135deg, #e5a5ff, #8539d2, #4f1b88);
-  box-shadow: 0 0 28px #b64cff66;
+.isa-info h1 {
+  margin:0 0 8px;
+  font-size:34px;
+  letter-spacing:1px;
+  text-shadow:0 0 18px #d16cff;
 }
 
-.profile-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #21132f;
+.status {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#ead9f7;
+  font-size:14px;
 }
 
-.profile h2 {
-  margin-top: 17px;
-  font-size: 23px;
+.status-dot {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#54edaa;
+  box-shadow:0 0 12px #54edaa;
 }
 
-.profile p {
-  color: #bca9ce;
-  font-size: 13px;
-  margin-top: 7px;
+.photo-label {
+  display:inline-block;
+  margin-top:15px;
+  padding:8px 13px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  background:rgba(40,15,60,.55);
+  backdrop-filter:blur(8px);
+  font-size:12px;
+  color:#f3dfff;
 }
 
-.online {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #9df2c0;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-.online::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #65e69c;
-  box-shadow: 0 0 10px #65e69c;
-}
-
-.menu {
-  margin-top: 25px;
-}
-
-.menu-title {
-  color: #927ca8;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin: 0 0 13px 10px;
-}
-
-.menu-item {
-  padding: 14px 13px;
-  border-radius: 12px;
-  margin-bottom: 7px;
-  color: #d8c8e8;
-  font-size: 14px;
-  background: transparent;
-}
-
-.menu-item.active {
-  background: linear-gradient(90deg, #7139a2, #45215f);
-  border: 1px solid #9d5bd0;
-  color: white;
-}
-
-.sidebar-bottom {
-  margin-top: auto;
-  padding: 15px 5px 5px;
-  text-align: center;
-  color: #8d789f;
-  font-size: 11px;
-}
-
-/* CONVERSA */
-
-.main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(ellipse at 85% 5%, #57247822, transparent 45%),
-    #171020;
+.chat {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:24px;
+  background:rgba(23,13,36,.94);
+  box-shadow:0 0 30px rgba(168,85,247,.1);
 }
 
 .topbar {
-  height: 82px;
-  flex-shrink: 0;
-  padding: 0 25px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #432b55;
-  background: #1c1327cc;
+  min-height:67px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  border-bottom:1px solid var(--border);
+  background:rgba(37,20,55,.65);
 }
 
-.topbar h1 {
-  font-size: 20px;
+.top-title {
+  font-size:17px;
+  font-weight:bold;
 }
 
-.topbar p {
-  font-size: 12px;
-  color: #b39dc7;
-  margin-top: 6px;
+.top-subtitle {
+  margin-top:4px;
+  color:var(--muted);
+  font-size:11px;
 }
 
-.top-actions {
-  display: flex;
-  gap: 10px;
-  color: #d9b4f5;
-  font-size: 20px;
+.top-icon {
+  color:#e5baff;
+  font-size:21px;
 }
-
-.top-actions span {
-  padding: 8px 11px;
-  border: 1px solid #54366d;
-  border-radius: 10px;
-}
-
-/* MENSAGENS */
 
 .messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+  flex:1;
+  overflow-y:auto;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+  scroll-behavior:smooth;
 }
 
 .welcome {
-  text-align: center;
-  margin: 12px 0 22px;
+  margin:auto;
+  max-width:470px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.welcome .heart {
+  font-size:40px;
+  filter:drop-shadow(0 0 15px #c35aff);
 }
 
 .welcome h2 {
-  font-size: 25px;
-  color: #e4c1ff;
-  margin-bottom: 9px;
+  color:white;
+  font-size:25px;
+  margin:12px 0 8px;
 }
 
 .welcome p {
-  color: #aa98ba;
-  font-size: 13px;
+  line-height:1.6;
+  font-size:14px;
 }
 
 .message {
-  max-width: 75%;
-  padding: 16px 19px;
-  font-size: 14px;
-  line-height: 1.6;
-  border-radius: 17px;
-  overflow-wrap: anywhere;
+  max-width:82%;
+  padding:13px 16px;
+  border-radius:17px;
+  line-height:1.5;
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  animation:appear .2s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 .message.isa {
-  align-self: flex-start;
-  background: linear-gradient(135deg, #342044, #271632);
-  border: 1px solid #68418a;
-  border-bottom-left-radius: 4px;
+  align-self:flex-start;
+  background:#29183b;
+  border:1px solid rgba(190,125,255,.19);
+  border-bottom-left-radius:5px;
 }
 
 .message.user {
-  align-self: flex-end;
-  background: linear-gradient(135deg, #8f48c6, #60329b);
-  border: 1px solid #b36be5;
-  border-bottom-right-radius: 4px;
+  align-self:flex-end;
+  background:linear-gradient(135deg,#7735ad,#a638a4);
+  border-bottom-right-radius:5px;
 }
 
-.message small {
-  display: block;
-  margin-top: 9px;
-  color: #d0b6e6;
-  opacity: .75;
-  font-size: 10px;
+.message img {
+  display:block;
+  max-width:220px;
+  max-height:220px;
+  border-radius:12px;
+  margin-top:8px;
 }
 
-/* CAMPO DE TEXTO */
+.message a {
+  color:#f2c9ff;
+}
+
+.composer-area {
+  padding:13px 17px 17px;
+  border-top:1px solid var(--border);
+  background:rgba(30,17,45,.95);
+}
+
+.preview {
+  display:none;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+.preview-item {
+  position:relative;
+  width:65px;
+  height:65px;
+  border-radius:10px;
+  overflow:hidden;
+  background:#39234e;
+  border:1px solid var(--border);
+}
+
+.preview-item img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.preview-item .file-name {
+  padding:7px;
+  font-size:10px;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+}
+
+.remove-file {
+  position:absolute;
+  top:2px;
+  right:3px;
+  border:0;
+  border-radius:50%;
+  background:#25102e;
+  color:white;
+  width:19px;
+  height:19px;
+  cursor:pointer;
+}
 
 .composer {
-  padding: 18px 24px 14px;
-  border-top: 1px solid #432b55;
-  background: #140e1e;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:58px;
+  padding:7px 9px;
+  border:1px solid rgba(195,125,255,.3);
+  border-radius:19px;
+  background:#160d23;
+  box-shadow:0 0 17px rgba(168,85,247,.08);
 }
 
-.input-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px;
-  border: 1px solid #75449b;
-  border-radius: 17px;
-  background: #251831;
-  box-shadow: 0 0 18px #8b38c522;
+.action-btn {
+  flex-shrink:0;
+  width:41px;
+  height:41px;
+  border:0;
+  border-radius:14px;
+  color:#f2d9ff;
+  background:#30203e;
+  font-size:23px;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.input-box input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: white;
-  font-size: 15px;
-  padding: 12px 5px;
+.action-btn:hover {
+  background:#63348a;
+  transform:scale(1.05);
 }
 
-.input-box input::placeholder {
-  color: #a995ba;
+#messageInput {
+  flex:1;
+  min-width:0;
+  height:42px;
+  resize:none;
+  outline:none;
+  border:0;
+  background:transparent;
+  color:white;
+  font-family:inherit;
+  font-size:14px;
+  padding:12px 3px;
 }
 
-.action {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
-  border: 1px solid #8654a9;
-  border-radius: 13px;
-  color: white;
-  background: #422657;
-  font-size: 20px;
-  cursor: pointer;
+#messageInput::placeholder {color:#9d8aaa}
+
+.send-btn {
+  background:linear-gradient(135deg,#a44eea,#e34cae);
+  color:white;
+  font-size:19px;
 }
 
-.action:hover {
-  background: #75439a;
+.menu-wrap {position:relative}
+
+.attach-menu {
+  display:none;
+  position:absolute;
+  left:0;
+  bottom:53px;
+  width:205px;
+  padding:8px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:#241332;
+  box-shadow:0 12px 35px #0009;
+  z-index:10;
 }
 
-.send {
-  background: linear-gradient(135deg, #b15ce8, #7136b0);
-  border-color: #c17bec;
+.attach-menu.open {display:block}
+
+.attach-menu button {
+  display:block;
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:white;
+  text-align:left;
+  font-size:13px;
+  cursor:pointer;
 }
 
-.composer-footer {
-  text-align: center;
-  color: #82708f;
-  font-size: 10px;
-  margin-top: 12px;
+.attach-menu button:hover {background:#45245e}
+
+.hidden-input {display:none}
+
+.hint {
+  padding-top:9px;
+  text-align:center;
+  color:#806d91;
+  font-size:10px;
 }
 
-/* CELULAR */
-
-@media (max-width: 700px) {
-  body {
-    padding: 0;
-  }
-
+@media(max-width:700px) {
   .app {
-    height: 100vh;
-    min-height: 0;
-    border-radius: 0;
-    border: none;
+    grid-template-columns:1fr;
+    padding:7px;
+    gap:7px;
   }
 
-  .sidebar {
-    width: 105px;
-    padding: 18px 8px;
+  .isa-panel {
+    height:31dvh;
+    min-height:175px;
+    border-radius:18px;
   }
 
-  .logo {
-    font-size: 17px;
-    text-align: center;
-    margin-bottom: 20px;
+  .isa-photo {object-position:center 38%}
+
+  .isa-info {
+    bottom:12px;
+    left:15px;
   }
 
-  .profile {
-    padding: 10px 0 18px;
+  .isa-info h1 {font-size:25px}
+  .photo-label {margin-top:7px;padding:6px 10px}
+
+  .chat {
+    min-height:0;
+    border-radius:18px;
   }
 
-  .profile-photo {
-    width: 76px;
-    height: 76px;
-  }
-
-  .profile h2 {
-    font-size: 15px;
-  }
-
-  .profile p {
-    font-size: 10px;
-  }
-
-  .online {
-    font-size: 10px;
-  }
-
-  .menu-title {
-    font-size: 9px;
-    text-align: center;
-    margin-left: 0;
-  }
-
-  .menu-item {
-    font-size: 10px;
-    text-align: center;
-    padding: 12px 3px;
-  }
-
-  .sidebar-bottom {
-    font-size: 9px;
-  }
-
-  .topbar {
-    height: 70px;
-    padding: 0 13px;
-  }
-
-  .topbar h1 {
-    font-size: 16px;
-  }
-
-  .top-actions {
-    font-size: 15px;
-    gap: 5px;
-  }
-
-  .top-actions span {
-    padding: 7px;
-  }
-
-  .messages {
-    padding: 17px 12px;
-  }
-
-  .welcome h2 {
-    font-size: 19px;
-  }
-
-  .message {
-    max-width: 92%;
-    padding: 12px;
-    font-size: 13px;
-  }
-
-  .composer {
-    padding: 12px 9px;
-  }
-
-  .input-box {
-    gap: 6px;
-    padding: 6px;
-  }
-
-  .input-box input {
-    font-size: 13px;
-  }
-
-  .action {
-    width: 38px;
-    height: 40px;
-    font-size: 17px;
-  }
+  .topbar {min-height:54px;padding:0 13px}
+  .messages {padding:16px}
+  .message {max-width:91%}
+  .composer-area {padding:10px}
+  .action-btn {width:37px;height:37px}
 }
 
-@media (max-width: 390px) {
-  .sidebar {
-    width: 83px;
-  }
-
-  .profile-photo {
-    width: 65px;
-    height: 65px;
-  }
-
-  .menu-item {
-    font-size: 9px;
-  }
+@media(min-width:701px) and (max-height:600px) {
+  .isa-info h1 {font-size:25px}
+  .isa-panel {min-height:0}
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
-  <aside class="sidebar">
+  <aside class="isa-panel">
+    <img
+      class="isa-photo"
+      src="https://raw.githubusercontent.com/Reizinho107/isa-ia-oficial/main/isa-foto-oficial.png"
+      alt="Foto oficial da Isa"
+      onerror="this.style.display='none'"
+    >
+    <div class="photo-shade"></div>
 
-    <div class="logo">ISA <span>IA</span></div>
-
-    <div class="profile">
-      <div class="profile-photo">
-        <img src="isa-foto-oficial.png"
-             alt="Isa - foto oficial">
+    <div class="isa-info">
+      <h1>Isa 💜</h1>
+      <div class="status">
+        <span class="status-dot"></span>
+        Sua companhia
       </div>
-
-      <h2>Isa</h2>
-      <p>Sua companhia virtual</p>
-      <div class="online">Disponível</div>
+      <div class="photo-label">Um cantinho só nosso ✨</div>
     </div>
-
-    <nav class="menu">
-      <div class="menu-title">Menu</div>
-      <div class="menu-item active">⌂ &nbsp; Conversas</div>
-      <div class="menu-item">▤ &nbsp; Histórico</div>
-      <div class="menu-item">♡ &nbsp; Favoritos</div>
-      <div class="menu-item">⚙ &nbsp; Configurações</div>
-    </nav>
-
-    <div class="sidebar-bottom">
-      Isa IA 💜<br>
-      Projeto em desenvolvimento
-    </div>
-
   </aside>
 
-  <main class="main">
+  <main class="chat">
 
     <header class="topbar">
       <div>
-        <h1>Minha conversa com a Isa</h1>
-        <p>Um espaço para conversar e compartilhar</p>
+        <div class="top-title">Isa IA 💜</div>
+        <div class="top-subtitle">Nossa conversa</div>
       </div>
-
-      <div class="top-actions">
-        <span title="Opções">⋮</span>
-      </div>
+      <div class="top-icon">✦</div>
     </header>
 
     <section class="messages" id="messages">
-
-      <div class="welcome">
-        <h2>Olá, que bom ter você aqui! 💜</h2>
-        <p>Estava esperando nossa conversa começar.</p>
+      <div class="welcome" id="welcome">
+        <div class="heart">💜</div>
+        <h2>Oi, amor!</h2>
+        <p>
+          Que bom ter você por aqui.
+          Pode conversar comigo, mandar fotos
+          e compartilhar seus arquivos.
+        </p>
       </div>
-
-      <div class="message isa">
-        Oi! Eu sou a Isa! 💜
-
-        Pode ficar à vontade. Quero saber como foi
-        seu dia, ouvir suas ideias e conversar
-        sobre tudo um pouquinho.
-
-        <small>Isa · agora</small>
-      </div>
-
     </section>
 
-    <footer class="composer">
+    <footer class="composer-area">
 
-      <div class="input-box">
+      <div class="preview" id="preview"></div>
 
-        <button class="action" id="mic"
-                title="Microfone">🎙</button>
+      <div class="composer">
 
-        <input id="messageInput"
-               type="text"
-               placeholder="Escreva uma mensagem para Isa..."
-               autocomplete="off">
+        <div class="menu-wrap">
+          <button class="action-btn" id="plusBtn"
+            title="Anexar">＋</button>
 
-        <button class="action send" id="send"
-                title="Enviar">➤</button>
+          <div class="attach-menu" id="attachMenu">
+            <button onclick="choosePhoto()">🖼️ Foto ou galeria</button>
+            <button onclick="chooseFile()">📎 Enviar arquivo</button>
+            <button onclick="imageFeature()">✨ Gerar imagem</button>
+          </div>
+        </div>
+
+        <input class="hidden-input" type="file"
+          id="photoInput" accept="image/*" multiple>
+
+        <input class="hidden-input" type="file"
+          id="fileInput" multiple>
+
+        <textarea id="messageInput"
+          placeholder="Escreva uma mensagem..."
+          rows="1"></textarea>
+
+        <button class="action-btn" id="micBtn"
+          title="Falar">🎙️</button>
+
+        <button class="action-btn send-btn"
+          id="sendBtn" title="Enviar">➤</button>
 
       </div>
 
-      <div class="composer-footer">
-        ISA IA · SUA COMPANHIA COMEÇA AQUI 💜
+      <div class="hint">
+        Isa IA • Interface de conversa 💜
       </div>
-
     </footer>
 
   </main>
 </div>
 
 <script>
-const input = document.getElementById("messageInput");
 const messages = document.getElementById("messages");
-const send = document.getElementById("send");
-const mic = document.getElementById("mic");
+const input = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+const plusBtn = document.getElementById("plusBtn");
+const attachMenu = document.getElementById("attachMenu");
+const preview = document.getElementById("preview");
+const photoInput = document.getElementById("photoInput");
+const fileInput = document.getElementById("fileInput");
+const micBtn = document.getElementById("micBtn");
 
-function addMessage(text, type, author) {
+let attachments = [];
+
+function hideWelcome() {
+  const welcome = document.getElementById("welcome");
+  if (welcome) welcome.remove();
+}
+
+function addMessage(text, type, files = []) {
+  hideWelcome();
+
   const bubble = document.createElement("div");
   bubble.className = "message " + type;
 
-  const content = document.createElement("span");
-  content.textContent = text;
+  if (text) {
+    const content = document.createElement("div");
+    content.textContent = text;
+    bubble.appendChild(content);
+  }
 
-  const label = document.createElement("small");
-  label.textContent = author + " · agora";
-
-  bubble.appendChild(content);
-  bubble.appendChild(label);
+  files.forEach(file => {
+    if (file.type.startsWith("image/")) {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name;
+      bubble.appendChild(img);
+    } else {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      link.download = file.name;
+      link.textContent = "📎 " + file.name;
+      link.target = "_blank";
+      bubble.appendChild(link);
+    }
+  });
 
   messages.appendChild(bubble);
   messages.scrollTop = messages.scrollHeight;
@@ -565,64 +550,179 @@ function addMessage(text, type, author) {
 function sendMessage() {
   const text = input.value.trim();
 
-  if (!text) return;
+  if (!text && attachments.length === 0) return;
 
-  addMessage(text, "user", "Você");
+  const files = [...attachments];
+  addMessage(text, "user", files);
+
   input.value = "";
+  attachments = [];
+  updatePreview();
 
-  setTimeout(() => {
-    addMessage(
-      "Sua mensagem chegou! 💜 Esta ainda é a interface inicial. Depois vamos conectar a inteligência artificial real para conversarmos livremente.",
-      "isa",
-      "Isa"
-    );
-  }, 500);
+  saveHistory();
+
+  // A resposta inteligente será conectada ao serviço de IA
+  // quando o backend seguro estiver pronto.
 }
 
-send.addEventListener("click", sendMessage);
+sendBtn.addEventListener("click", sendMessage);
 
 input.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
     sendMessage();
   }
 });
 
+plusBtn.addEventListener("click", () => {
+  attachMenu.classList.toggle("open");
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".menu-wrap")) {
+    attachMenu.classList.remove("open");
+  }
+});
+
+function choosePhoto() {
+  attachMenu.classList.remove("open");
+  photoInput.click();
+}
+
+function chooseFile() {
+  attachMenu.classList.remove("open");
+  fileInput.click();
+}
+
+function imageFeature() {
+  attachMenu.classList.remove("open");
+  addMessage(
+    "✨ A geração de imagens será ativada quando conectarmos o serviço de imagens.",
+    "isa"
+  );
+}
+
+photoInput.addEventListener("change", event => {
+  addFiles(event.target.files);
+  photoInput.value = "";
+});
+
+fileInput.addEventListener("change", event => {
+  addFiles(event.target.files);
+  fileInput.value = "";
+});
+
+function addFiles(files) {
+  attachments.push(...Array.from(files));
+  updatePreview();
+}
+
+function updatePreview() {
+  preview.innerHTML = "";
+
+  if (attachments.length === 0) {
+    preview.style.display = "none";
+    return;
+  }
+
+  preview.style.display = "flex";
+
+  attachments.forEach((file, index) => {
+    const item = document.createElement("div");
+    item.className = "preview-item";
+
+    if (file.type.startsWith("image/")) {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      item.appendChild(img);
+    } else {
+      const name = document.createElement("div");
+      name.className = "file-name";
+      name.textContent = "📎 " + file.name;
+      item.appendChild(name);
+    }
+
+    const remove = document.createElement("button");
+    remove.className = "remove-file";
+    remove.textContent = "×";
+    remove.onclick = () => {
+      attachments.splice(index, 1);
+      updatePreview();
+    };
+
+    item.appendChild(remove);
+    preview.appendChild(item);
+  });
+}
+
+// Reconhecimento de voz, quando disponível no navegador
 const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
+  window.SpeechRecognition || window.webkitSpeechRecognition;
 
 if (SpeechRecognition) {
   const recognition = new SpeechRecognition();
   recognition.lang = "pt-BR";
+  recognition.interimResults = false;
 
-  mic.addEventListener("click", () => {
+  micBtn.addEventListener("click", () => {
     try {
       recognition.start();
+      micBtn.textContent = "🔴";
     } catch (error) {}
   });
 
   recognition.onresult = event => {
-    input.value = event.results[0][0].transcript;
+    input.value += event.results[0][0].transcript;
     input.focus();
   };
 
+  recognition.onend = () => {
+    micBtn.textContent = "🎙️";
+  };
+
   recognition.onerror = () => {
-    addMessage(
-      "Não consegui acessar o microfone. Confira a permissão do navegador.",
-      "isa",
-      "Isa"
-    );
+    micBtn.textContent = "🎙️";
   };
 } else {
-  mic.addEventListener("click", () => {
+  micBtn.addEventListener("click", () => {
     addMessage(
       "O reconhecimento de voz não está disponível neste navegador.",
-      "isa",
-      "Isa"
+      "isa"
     );
   });
 }
-</script>
 
+// Histórico local deste navegador
+function saveHistory() {
+  try {
+    const history = Array.from(
+      messages.querySelectorAll(".message")
+    ).map(message => ({
+      type: message.classList.contains("user") ? "user" : "isa",
+      text: message.innerText
+    }));
+
+    localStorage.setItem("isa_conversa", JSON.stringify(history));
+  } catch (error) {}
+}
+
+function loadHistory() {
+  try {
+    const history = JSON.parse(
+      localStorage.getItem("isa_conversa") || "[]"
+    );
+
+    if (!history.length) return;
+
+    hideWelcome();
+
+    history.forEach(item => {
+      addMessage(item.text, item.type);
+    });
+  } catch (error) {}
+}
+
+loadHistory();
+</script>
 </body>
 </html>
